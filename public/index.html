@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f1ea">
+  <title>Balloon</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="stage" aria-label="Shared balloon. Click, tap or press space to pump.">
+    <header class="hud">
+      <span id="users">Connecting…</span>
+      <span id="popped-today">Balloons popped today: 0</span>
+    </header>
+
+    <svg id="scene" viewBox="0 0 400 720" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <!-- Hose: from the pump barrel up to the balloon's knot -->
+      <path id="hose" d="M220 668 C 340 668 330 470 200 424" />
+
+      <!-- Balloon: drawn with its knot at (0,0) so it scales from the knot -->
+      <g transform="translate(200 418)">
+        <g id="balloon">
+          <path class="balloon-body" d="M0 -6 C -112 -40 -122 -252 0 -252 C 122 -252 112 -40 0 -6 Z" />
+          <ellipse class="balloon-shine" cx="-48" cy="-190" rx="14" ry="26" transform="rotate(-24 -48 -190)" />
+          <path class="balloon-knot" d="M-9 8 L9 8 L0 -8 Z" />
+        </g>
+        <g id="shards"></g>
+      </g>
+
+      <!-- Pump -->
+      <g id="pump">
+        <g id="handle">
+          <rect class="pump-rod" x="196" y="488" width="8" height="90" rx="2" />
+          <rect class="pump-dark" x="146" y="478" width="108" height="16" rx="8" />
+        </g>
+        <rect class="pump-dark" x="178" y="560" width="44" height="124" rx="6" />
+        <rect class="pump-dark" x="210" y="660" width="18" height="16" rx="3" />
+        <rect class="pump-dark" x="134" y="680" width="132" height="14" rx="7" />
+      </g>
+    </svg>
+
+    <p id="message" aria-live="polite"></p>
+    <p id="hint">Tap, click or press space to pump</p>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
